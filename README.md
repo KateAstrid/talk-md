@@ -21,7 +21,7 @@ https://github.com/user-attachments/assets/7cef5b92-b7db-41dd-a0e9-9dcc4787f915
 
 **Your clicker just works.** Bring the presentation clicker you already own. Its next and back buttons move the slides, and so do the arrow keys, the space bar and a click.
 
-**Notes that work on stage.** Press N and your speaker notes open in a small window that floats above everything else, even your video call. Park it under your camera, share only the slides, and read your next line while you look people in the eye. The notes follow every click and show what comes next.
+**Notes that work on stage.** Press N and your speaker notes open in a small window that floats above everything else, even your video call. Press N again to close them. Park it under your camera, share only the slides, and read your next line while you look people in the eye. The notes follow every click and show what comes next.
 
 **Fix your notes while you rehearse.** A sentence sounds off out loud? Click into the notes, retype it, and click away. It saves straight into your talk, so the next rehearsal starts from the better version. The video above shows it at the end.
 
@@ -74,7 +74,7 @@ All the real instructions live in one place, `AGENTS.md`: the workflow, the rule
 | --- | --- |
 | Next slide | → , space, a click, or your clicker's next button |
 | Previous slide | ← or your clicker's back button |
-| Speaker notes | N |
+| Speaker notes, open or close | N |
 | Full screen | F |
 | First or last slide | Home or End |
 

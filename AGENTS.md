@@ -149,7 +149,7 @@ Notes for this slide.
 
 - **Next slide:** the right arrow, the space bar, a click on the slide, or a presentation clicker.
 - **Previous slide:** the left arrow.
-- **Speaker notes:** press **N**. In Chrome, the notes open in a small window that stays on top of everything, so it can sit right under the camera on a video call. They show the notes for this slide and a preview of the next one. The notes are editable: a change saves straight into `talk.md`.
+- **Speaker notes:** press **N** to open them and **N** again to close them. In Chrome, the notes open in a small window that stays on top of everything, so it can sit right under the camera on a video call. They show the notes for this slide and a preview of the next one. The notes are editable: a change saves straight into `talk.md`.
 - **Full screen:** press **F**.
 - **A link to any slide:** the number after `#` in the address bar is the slide number.
 - **Online talks:** share only the browser tab with the slides, and keep the notes window for yourself.

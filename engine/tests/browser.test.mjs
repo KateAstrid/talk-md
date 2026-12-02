@@ -113,6 +113,23 @@ try {
     await notes.close();
   });
 
+  await step("N opens the notes, and N again closes them, from the deck or the notes", async () => {
+    await deck.goto(`${server.url}#1`);
+    await deck.waitForFunction(() => window.__talk?.slides.length > 0);
+    // Use the plain popup, which the test can see; the floating window works the same way.
+    await deck.evaluate(() => Object.defineProperty(window, "documentPictureInPicture", { value: undefined, configurable: true }));
+    const open = async () => {
+      const [notes] = await Promise.all([context.waitForEvent("page"), deck.keyboard.press("n")]);
+      await notes.waitForSelector(".notes-body");
+      return notes;
+    };
+    let notes = await open();
+    await deck.bringToFront();
+    await Promise.all([notes.waitForEvent("close", { timeout: 5000 }), deck.keyboard.press("n")]);
+    notes = await open();
+    await Promise.all([notes.waitForEvent("close", { timeout: 5000 }), notes.keyboard.press("n")]);
+  });
+
   await step("an edit in the notes saves into talk.md and leaves the deck alone", async () => {
     const notes = await context.newPage();
     await notes.goto(`${server.url}?notes=1`);

@@ -64,10 +64,13 @@ export function Deck() {
   const goTo = useCallback((next) => setIndex(Math.max(0, Math.min(slides.length - 1, next))), []);
 
   const opening = useRef(false);
-  const openNotes = useCallback(async () => {
+  // N opens the notes, and N again closes them.
+  const toggleNotes = useCallback(async () => {
     const existing = notesRef.current;
     if (existing && !existing.closed) {
-      existing.focus();
+      notesRef.current = null;
+      existing.close();
+      window.focus();
       return;
     }
     if (opening.current) return;
@@ -124,7 +127,7 @@ export function Deck() {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (key === "n" || key === "N") {
         event.preventDefault();
-        void openNotes();
+        void toggleNotes();
         return;
       }
       if (key === "f" || key === "F") {
@@ -152,7 +155,7 @@ export function Deck() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [goTo, openNotes]);
+  }, [goTo, toggleNotes]);
 
   useEffect(() => {
     const sync = () => setIndex(readIndex());
